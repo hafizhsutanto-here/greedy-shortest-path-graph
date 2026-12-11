@@ -33,8 +33,9 @@ class GraphLinkedList:
         return None
 
     def tambah_vertex(self, nama):
-        """Tambah vertex baru. Return True jika berhasil, False jika sudah ada."""
-        if self.cek_vertex(nama):
+        """Tambah vertex baru. Return True jika berhasil, False jika kosong/sudah ada."""
+        nama = nama.strip()
+        if not nama or self.cek_vertex(nama):
             return False
         baru = VertexNode(nama)
         if self.head is None:
@@ -66,7 +67,7 @@ class GraphLinkedList:
         v_tujuan = self._cari_vertex(tujuan)
         if v_asal is None or v_tujuan is None:
             return False
-        if v_asal is v_tujuan or bobot < 0:
+        if v_asal is v_tujuan or bobot <= 0:
             return False
         self._sambung_edge(v_asal, v_tujuan.nama, bobot)
         self._sambung_edge(v_tujuan, v_asal.nama, bobot)
